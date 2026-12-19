@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf5f1">
+  <title>little things about you ♡</title>
+  <style>
+    :root {
+      --bg: #fbf5f1;
+      --paper: #fffaf7;
+      --ink: #654f4b;
+      --muted: #9b817b;
+      --line: #eadbd4;
+      --gerbera-coral: #df9287;
+      --gerbera-blush: #f3c4b8;
+      --gerbera-gold: #e6b35c;
+      --gerbera-sage: #9fae9c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, #f7e3dc 0%, transparent 34%),
+        radial-gradient(circle at 88% 24%, #f8ece3 0%, transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: auto;
+      padding: 24px 20px 65px;
+      position: relative;
+    }
+
+    .gerbera-corner {
+      position: absolute;
+      width: clamp(92px, 16vw, 156px);
+      height: auto;
+      pointer-events: none;
+      opacity: .88;
+      z-index: 0;
+      filter: drop-shadow(0 8px 16px rgba(120, 78, 66, .08));
+      will-change: transform;
+    }
+
+    .gerbera-corner.tl {
+      top: 18px;
+      left: -10px;
+      animation: gerberaSwayTL 14s ease-in-out infinite alternate;
+    }
+
+    .gerbera-corner.br {
+      bottom: 36px;
+      right: -12px;
+      animation: gerberaSwayBR 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes gerberaSwayTL {
+      0% { transform: rotate(-16deg) translateY(0); }
+      100% { transform: rotate(-10deg) translateY(6px); }
+    }
+
+    @keyframes gerberaSwayBR {
+      0% { transform: rotate(160deg) scaleX(-1) translateY(0); }
+      100% { transform: rotate(166deg) scaleX(-1) translateY(-6px); }
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      padding: 28px 16px;
+      animation: fadeUp .85s ease-out both;
+    }
+
+    .eyebrow, .small {
+      font: 10px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: clamp(44px, 9vw, 76px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1;
+      margin: 22px 0 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 410px;
+      margin: 0 auto 25px;
+    }
+
+    .open, .surprise, .music-btn {
+      border: 1px solid #d9b8b1;
+      background: linear-gradient(180deg, #f8eae6, #f0dcd6);
+      border-radius: 99px;
+      padding: 12px 22px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .open:hover, .surprise:hover, .music-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(139, 99, 80, .14);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: #b39a93;
+      margin-top: 15px;
+    }
+
+    .gerbera-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 6px auto 2px;
+      max-width: 360px;
+      opacity: .9;
+    }
+
+    .gerbera-divider::before,
+    .gerbera-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .gerbera-divider svg {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      transition: transform .6s ease;
+    }
+
+    .gerbera-divider:hover svg {
+      transform: rotate(45deg);
+    }
+
+    section {
+      padding: 38px 0;
+      scroll-margin-top: 20px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 34px;
+      font-weight: 400;
+      font-style: italic;
+      margin: 9px 0;
+      color: #795e59;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .photo {
+      position: relative;
+      background: var(--paper);
+      padding: 9px 9px 14px;
+      border: 1px solid #f0e6e0;
+      box-shadow: 0 8px 25px #8b635012;
+      transform: rotate(var(--tilt));
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .photo:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 12px 28px #8b63501e;
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      top: -7px;
+      right: 10px;
+      width: 18px;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23df9287'%3E%3Cellipse cx='16' cy='6' rx='3' ry='6'/%3E%3Cellipse cx='16' cy='26' rx='3' ry='6'/%3E%3Cellipse cx='6' cy='16' rx='6' ry='3'/%3E%3Cellipse cx='26' cy='16' rx='6' ry='3'/%3E%3Cellipse cx='9' cy='9' rx='3' ry='5.5' transform='rotate(-45 9 9)'/%3E%3Cellipse cx='23' cy='23' rx='3' ry='5.5' transform='rotate(-45 23 23)'/%3E%3Cellipse cx='23' cy='9' rx='5.5' ry='3' transform='rotate(-45 23 9)'/%3E%3Cellipse cx='9' cy='23' rx='5.5' ry='3' transform='rotate(-45 9 23)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e6b35c'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: transform .4s ease;
+    }
+
+    .photo:hover::after {
+      transform: rotate(35deg);
+    }
+
+    .photo img, .placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(145deg, #f4e3df, #f8eee8);
+      color: #a98982;
+      font-size: 12px;
+      padding: 10px;
+    }
+
+    .caption {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .letters {
+      display: grid;
+      gap: 12px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .letter, .music-card, .surprise-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(139, 99, 80, .05);
+    }
+
+    .letter button {
+      width: 100%;
+      padding: 17px 19px;
+      border: 0;
+      background: none;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .letter-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .letter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gerbera-gold) 0 38%, var(--gerbera-coral) 42% 100%);
+      flex: none;
+    }
+
+    .letter-content {
+      display: none;
+      padding: 0 19px 19px;
+      color: #826c66;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .letter.opened .letter-content {
+      display: block;
+      animation: letterReveal .28s ease-out both;
+    }
+
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .music-card, .surprise-card {
+      max-width: 570px;
+      margin: auto;
+      padding: 23px;
+      text-align: center;
+    }
+
+    .music-card p, .surprise-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    audio { width: 100%; }
+
+    .hidden-message {
+      display: none;
+      margin-top: 18px;
+      color: #80615c;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .hidden-message.show {
+      display: block;
+      animation: letterReveal .35s ease-out both;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(52, 37, 34, .78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      position: relative;
+      max-width: min(680px, 94vw);
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+      text-align: center;
+      animation: lbPop .22s ease-out both;
+    }
+
+    @keyframes lbPop {
+      from { opacity: 0; transform: scale(.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .lightbox-media {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f5eae4;
+    }
+
+    .lightbox-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      max-height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f4e3df, #f8eee8);
+      color: #8f726c;
+      font-size: 14px;
+      padding: 16px;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .lightbox-close, .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid #d9b8b1;
+      background: rgba(255, 250, 247, .94);
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-close {
+      top: 12px;
+      right: 12px;
+      transform: none;
+    }
+
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 35px 10px 5px;
+      color: #ae958e;
+      font-size: 12px;
+    }
+
+    @media (min-width: 650px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .gerbera-corner.tl,
+      .gerbera-corner.br,
+      .hero-inner,
+      .letter.opened .letter-content,
+      .hidden-message.show,
+      .lightbox-box { animation: none; }
+      section { opacity: 1; transform: none; transition: none; }
+      .open, .surprise, .music-btn, .photo, .photo::after, .gerbera-divider svg { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="gerbera-corner tl" viewBox="0 0 160 160" aria-hidden="true">
+    <g transform="translate(80 80)">
+      <path d="M-12 -18 C-46 -46 -64 -16 -36 8 C-62 34 -34 62 -8 36 C16 62 46 44 18 12" fill="none" stroke="#9fae9c" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <g fill="#f3c4b8">
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(30)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(210)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(300)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(330)"/>
+      </g>
+      <g fill="#df9287">
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(15)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(105)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(195)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(285)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(330)"/>
+      </g>
+      <circle cx="0" cy="0" r="17" fill="#e6b35c"/>
+      <circle cx="0" cy="0" r="11" fill="#8b5e4c" opacity=".82"/>
+    </g>
+  </svg>
+
+  <main class="wrap">
+    <header class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">a little something for you</div>
+        <h1>little things<br>about you</h1>
+        <p class="subtitle">A little corner filled with photographs, words, and moments I wanted to keep.</p>
+        <button class="open" onclick="document.querySelector('#moments').scrollIntoView({behavior:'smooth'})">Open this little world ♡</button>
+        <div class="hero-note">made with a little love — Riko</div>
+      </div>
+    </header>
+
+    <div class="gerbera-divider" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <g transform="translate(20 20)">
+          <g fill="#e8a79c">
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(45)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(135)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(225)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(315)"/>
+          </g>
+          <circle cx="0" cy="0" r="5.5" fill="#e6b35c"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="moments">
+      <div class="section-head">
+        <div class="small">01 · captured moments</div>
+        <h2>our little moments</h2>
+        <p class="intro">A few moments I wish I could keep in my pocket.</p>
+      </div>
+      <div class="grid" id="photoGrid"></div>
+    </section>
+
+    <div class="gerbera-divider" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <g transform="translate(20 20)">
+          <g fill="#e8a79c">
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(45)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(135)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(225)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(315)"/>
+          </g>
+          <circle cx="0" cy="0" r="5.5" fill="#e6b35c"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="letters">
+      <div class="section-head">
+        <div class="small">02 · words for you</div>
+        <h2>little letters</h2>
+        <p class="intro">Open whichever one you feel like reading.</p>
+      </div>
+      <div class="letters" id="letterList"></div>
+    </section>
+
+    <div class="gerbera-divider" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <g transform="translate(20 20)">
+          <g fill="#e8a79c">
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(45)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(135)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(225)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(315)"/>
+          </g>
+          <circle cx="0" cy="0" r="5.5" fill="#e6b35c"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="music">
+      <div class="section-head">
+        <div class="small">03 · a melody for you</div>
+        <h2>press play</h2>
+        <p class="intro">Some feelings are easier to put into songs.</p>
+      </div>
+      <div class="music-card">
+        <div style="font-size:30px">♫</div>
+        <p>A song that reminds me of you.</p>
+        <audio id="audio" controls preload="none"></audio>
+        <p style="font-size:11px">Add your chosen song as <b>music.mp3</b> inside the assets folder.</p>
+      </div>
+    </section>
+
+    <div class="gerbera-divider" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <g transform="translate(20 20)">
+          <g fill="#e8a79c">
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(45)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(90)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(135)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(225)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(270)"/>
+            <ellipse cx="0" cy="-11" rx="3.4" ry="7.5" transform="rotate(315)"/>
+          </g>
+          <circle cx="0" cy="0" r="5.5" fill="#e6b35c"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="surprise">
+      <div class="section-head">
+        <div class="small">04 · one last thing</div>
+        <h2>just for you</h2>
+      </div>
+      <div class="surprise-card">
+        <p>There's a little something hidden here.</p>
+        <button class="surprise" onclick="reveal()">A tiny surprise ♡</button>
+        <div class="hidden-message" id="hiddenMessage">I hope life keeps giving you little reasons to smile. And whenever you need a reminder, here's one: you're someone worth celebrating. 🤍</div>
+      </div>
+    </section>
+
+    <footer>made with ♡ by Riko<br><span style="font-size:10px">a little world, still growing.</span></footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-box">
+      <button class="lightbox-close" id="lbClose" aria-label="Close preview">✕</button>
+      <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+      <div id="lbMediaWrap"></div>
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <svg class="gerbera-corner br" viewBox="0 0 160 160" aria-hidden="true">
+    <g transform="translate(80 80)">
+      <g fill="#f3c4b8">
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(30)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(210)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(300)"/>
+        <ellipse cx="0" cy="-46" rx="11" ry="26" transform="rotate(330)"/>
+      </g>
+      <g fill="#df9287">
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(15)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(105)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(195)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(285)"/>
+        <ellipse cx="0" cy="-34" rx="8.5" ry="20" transform="rotate(330)"/>
+      </g>
+      <circle cx="0" cy="0" r="17" fill="#e6b35c"/>
+      <circle cx="0" cy="0" r="11" fill="#8b5e4c" opacity=".82"/>
+    </g>
+  </svg>
+
+  <script>
+    /* EDIT CONTENT HERE. Put photos in assets/ named photo-1.jpeg through photo-12.jpeg. */
+    const photos = [
+      { file: "photo-1.jpeg", caption: "the first flowers" },
+      { file: "photo-2.jpeg", caption: "our big smiles" },
+      { file: "photo-3.jpeg", caption: "my first pic of u" },
+      { file: "photo-4.jpeg", caption: "my only kunti" },
+      { file: "photo-5.jpeg", caption: "our memories" },
+      { file: "photo-6.jpeg", caption: "bunga harum pertama" },
+      { file: "photo-7.jpeg", caption: "3 gerberas" },
+      { file: "photo-8.jpeg", caption: "i love ur smile" },
+      { file: "photo-9.jpeg", caption: "u being u" },
+      { file: "photo-10.jpeg", caption: "i like this one" },
+      { file: "photo-11.jpeg", caption: "the big one" },
+      { file: "photo-12.jpeg", caption: "that one with love letter" }
+    ];
+    const letters = [
+      { title: "a little reminder", body: "I hope you never forget how much good you bring into the little moments around you. Take your time, be gentle with yourself, and don't forget to smile. 🤍" },
+      { title: "something I appreciate", body: "I appreciate the little things about you — the way you laugh, the things you get excited about, and all the small details that make you, you." },
+      { title: "for another day", body: "Whenever you come across this, I hope it's a good day. And if it isn't, I hope tomorrow treats you a little more kindly." }
+    ];
+    const tilts = [-1, 1.5, -.5, 1, -1.5, .5, .8, -1.2, .4, -1, 1.2, -.7];
+
+    const grid = document.getElementById("photoGrid");
+    const photoStatus = photos.map(p => ({ loaded: false, src: "assets/" + p.file }));
+
+    photos.forEach((p, i) => {
+      const c = document.createElement("div");
+      c.className = "photo";
+      c.style.setProperty("--tilt", tilts[i % tilts.length] + "deg");
+
+      const img = document.createElement("img");
+      img.src = "assets/" + p.file;
+      img.alt = p.caption;
+      img.onload = () => {
+        photoStatus[i] = { loaded: true, src: "assets/" + p.file };
+      };
+      img.onerror = () => {
+        photoStatus[i] = { loaded: false, src: "assets/" + p.file };
+        const ph = document.createElement("div");
+        ph.className = "placeholder";
+        ph.textContent = "Add " + p.file + " to assets folder";
+        img.replaceWith(ph);
+      };
+
+      const cap = document.createElement("div");
+      cap.className = "caption";
+      cap.textContent = p.caption;
+      c.append(img, cap);
+      c.onclick = () => openLightbox(i);
+      grid.append(c);
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbWrap = document.getElementById("lbMediaWrap");
+    const lbCaption = document.getElementById("lbCaption");
+    let currentIndex = 0;
+
+    function renderLightbox(index) {
+      currentIndex = (index + photos.length) % photos.length;
+      const p = photos[currentIndex];
+      const st = photoStatus[currentIndex];
+      lbWrap.innerHTML = "";
+      if (st && st.loaded) {
+        const img = document.createElement("img");
+        img.src = st.src;
+        img.alt = p.caption;
+        img.className = "lightbox-media";
+        lbWrap.append(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "lightbox-placeholder";
+        ph.textContent = "Preview unavailable — add assets/" + p.file;
+        lbWrap.append(ph);
+      }
+      lbCaption.textContent = `${currentIndex + 1}/${photos.length} · ${p.caption}`;
+    }
+
+    function openLightbox(index) {
+      renderLightbox(index);
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+
+    document.getElementById("lbClose").onclick = closeLightbox;
+    document.getElementById("lbPrev").onclick = () => renderLightbox(currentIndex - 1);
+    document.getElementById("lbNext").onclick = () => renderLightbox(currentIndex + 1);
+    lb.onclick = (e) => { if (e.target === lb) closeLightbox(); };
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
+      if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
+    });
+
+    const list = document.getElementById("letterList");
+    letters.forEach(l => {
+      const item = document.createElement("div");
+      item.className = "letter";
+      const b = document.createElement("button");
+      b.innerHTML = `<span class="letter-title-wrap"><span class="letter-dot" aria-hidden="true"></span><span>${l.title}</span></span><span>＋</span>`;
+      const body = document.createElement("div");
+      body.className = "letter-content";
+      body.textContent = l.body;
+      b.onclick = () => {
+        item.classList.toggle("opened");
+        b.lastElementChild.textContent = item.classList.contains("opened") ? "−" : "＋";
+      };
+      item.append(b, body);
+      list.append(item);
+    });
+
+    const sections = document.querySelectorAll("section");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(sec => io.observe(sec));
+    } else {
+      sections.forEach(sec => sec.classList.add("is-visible"));
+    }
+
+    document.getElementById("audio").src = "assets/music.mp3";
+    function reveal() {
+      const msg = document.getElementById("hiddenMessage");
+      msg.classList.add("show");
+      document.querySelector(".surprise").textContent = "♡";
+    }
+  </script>
+</body>
+</html>
